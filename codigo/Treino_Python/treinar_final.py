@@ -1,6 +1,3 @@
-"""Treina o modelo final (todas as capturas + AI-KFM, versao B por padrao), mede o tamanho da rede e
-desenha o resultado nas imagens. ATENCAO: como o modelo viu essas imagens no treino, os desenhos
-sao "em amostra" (nao provam nada); a prova honesta e a validacao cruzada do treinar_cv.py."""
 import sys
 from pathlib import Path
 

@@ -1,8 +1,3 @@
-"""Exporta os modelos A e B para C (modelo_ovo.h) e gera os valores de referencia do Python para conferir o C.
-
-- Junta a normalizacao (BatchNorm) nos pesos da convolucao, o que da o mesmo resultado e sobra menos conta.
-- Grava imagens em cinza cruas (.gray) e referencia.json em teste_c\\ para o teste do codigo em C no PC.
-"""
 import json
 from pathlib import Path
 
@@ -23,7 +18,6 @@ def carregar(versao):
     return rede.eval()
 
 def dobrar(rede):
-    """(w, b) de cada convolucao ja com a BatchNorm incorporada, mais a camada final"""
     camadas = []
     for bloco in rede.f:
         conv, bn = bloco[0], bloco[1]

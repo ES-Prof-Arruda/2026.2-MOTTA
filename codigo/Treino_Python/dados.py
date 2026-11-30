@@ -1,9 +1,3 @@
-"""Prepara os recortes (patches 64x64 em tons de cinza) para o treino proprio.
-
-1) Microscopio de bolso: acha os objetos escuros dentro do campo claro de cada uma das 20 capturas.
-   Um candidato e "ovo provavel" se o centro dele cai dentro da caixa apontada pela veterinaria.
-2) AI-KFM: recortes dos ovos rotulados (positivos) e de pontos aleatorios longe dos ovos (negativos).
-"""
 import json
 from pathlib import Path
 
@@ -24,7 +18,6 @@ def recorte(cinza, cx, cy, t=T):
     return p[cy:cy + t, cx:cx + t]
 
 def candidatos(cinza):
-    """objetos escuros e pequenos dentro do campo claro: (x, y, largura, altura)"""
     claro = cinza > 140
     rot, k = ndi.label(claro)
     tam = ndi.sum(claro, rot, range(1, k + 1))

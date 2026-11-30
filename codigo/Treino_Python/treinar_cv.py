@@ -1,9 +1,3 @@
-"""Treino proprio: rede pequena que classifica o recorte de um candidato como "ovo provavel" ou "outro" (bolha etc.).
-
-Validacao: "deixa uma imagem de fora". Para cada uma das 20 capturas do microscopio, treina sem ela e testa nela.
-  Versao A: so com os candidatos das outras 19 capturas.
-  Versao B: AI-KFM (301 ovos + 927 fundos) + candidatos das outras 19 capturas (repetidos 8x).
-"""
 import json
 import time
 from pathlib import Path
@@ -31,13 +25,11 @@ class Rede(nn.Module):
         return self.c(self.f(x).mean(dim=(2, 3))).squeeze(1)
 
 def normalizar(x):
-    """tira o brilho e o contraste de cada recorte (as duas cameras tem cores diferentes)"""
     m = x.mean(dim=(1, 2, 3), keepdim=True)
     s = x.std(dim=(1, 2, 3), keepdim=True)
     return (x - m) / (s + 4.0)
 
 def aumentar(x):
-    """espelhos, giros de 90 graus, deslocamento de ate 4 px, ruido e variacao de brilho"""
     B = x.shape[0]
     xp = F.pad(x, (4, 4, 4, 4), mode="replicate")
     saida = torch.empty_like(x)
